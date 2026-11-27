@@ -1,0 +1,72 @@
+name: Update Nextin without Bilibili
+on:
+  schedule:
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/update-nextin.yml'
+permissions:
+  contents: write
+concurrency:
+  group: nextin-update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and filter
+        shell: bash
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --max-time 60 https://raw.githubusercontent.com/memoryttt/shadowrocket-adblock/main/dist/merged.sgmodule -o /tmp/upstream.sgmodule
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          target = Path('Nextin-AdBlock-NoBilibili.sgmodule')
+          old = target.read_text(encoding='utf-8')
+          source = Path('/tmp/upstream.sgmodule').read_text(encoding='utf-8-sig')
+          banned = re.compile(r'bili|hdslb|b23\\?\.tv|哔哩哔哩', re.I)
+          sections = lambda s: re.findall(r'^\[([^\]\n]+)\]\s*$', s, re.M)
+          if sections(source) != sections(old) or not source.startswith('#!name='):
+              raise SystemExit('Unexpected upstream structure')
+          out = []
+          removed = 0
+          section = ''
+          for line in source.splitlines():
+              if line.startswith('['):
+                  section = line.strip()
+              if line.startswith('#!name='):
+                  line = '#!name=聚合去广告 · 排除B站版'
+              elif line.startswith('#!desc='):
+                  line = '#!desc=基于 memoryttt 原模块，自动移除 B站相关规则'
+              elif section == '[MITM]' and re.match(r'^hostname\s*=', line):
+                  prefix, values = line.split('=', 1)
+                  items = values.split(',')
+                  kept = [x for x in items if not banned.search(x)]
+                  removed += len(items) - len(kept)
+                  line = prefix + '=' + ','.join(kept)
+              elif banned.search(line):
+                  removed += 1
+                  continue
+              out.append(line)
+          result = '\n'.join(out) + '\n'
+          if sections(result) != sections(old) or banned.search(result) or len(result) < len(old)*0.7 or len(result) > len(old)*1.5:
+              raise SystemExit('Validation failed; retaining previous module')
+          normalize = lambda s: re.sub(r'^#!desc=.*$', '', s, flags=re.M).strip()
+          if normalize(result) != normalize(old):
+              target.write_text(result, encoding='utf-8')
+          print(f'Removed {removed} matching entries')
+          PY
+      - name: Commit changes
+        run: |
+          git add Nextin-AdBlock-NoBilibili.sgmodule
+          if git diff --cached --quiet; then
+            echo "No substantive changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update Nextin rules (exclude Bilibili)"
+          git push origin HEAD:main
