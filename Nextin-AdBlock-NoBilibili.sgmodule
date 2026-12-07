@@ -1,5 +1,5 @@
 #!name=聚合去广告 · 排除B站版
-#!desc=基于 memoryttt 原模块，移除 B站相关规则；静态版本 2026-11-27
+#!desc=基于 memoryttt 原模块，自动移除 B站相关规则
 #!category=广告拦截
 #!author=memoryttt (auto-merge, security-checked)
 
@@ -674,7 +674,6 @@ DOMAIN,p2pupdate.gamedl.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,p2pupgrade.gamedl.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,p3-be-pack-sign.pglstatp-toutiao.com,REJECT,extended-matching,pre-matching
 DOMAIN,p3-lm.adkwai.com,REJECT,extended-matching,pre-matching
-DOMAIN,p3-tt.byteimg.com,REJECT,extended-matching,pre-matching
 DOMAIN,p4-be-pack-sign.pglstatp-toutiao.com,REJECT,extended-matching,pre-matching
 DOMAIN,p5-be-pack-sign.pglstatp-toutiao.com,REJECT,extended-matching,pre-matching
 DOMAIN,p6-be-pack-sign.pglstatp-toutiao.com,REJECT,extended-matching,pre-matching
