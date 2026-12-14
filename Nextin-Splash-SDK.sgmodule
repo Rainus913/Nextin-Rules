@@ -1,0 +1,25 @@
+#!name=开屏广告 · 精准SDK测试版
+#!desc=仅选取原聚合模块广告请求域名，不含日志、CDN、脚本或MITM
+# Source: https://github.com/memoryttt/shadowrocket-adblock
+[Rule]
+DOMAIN,adui.tg.meitu.com,REJECT
+DOMAIN,api-access.pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN,api-access.pangolin-sdk-toutiao.com,REJECT
+DOMAIN,api-access.pangolin-sdk-toutiao1.com,REJECT
+DOMAIN,api-access.pangolin-sdk-toutiao2.com,REJECT
+DOMAIN,api-access.pangolin-sdk-toutiao3.com,REJECT
+DOMAIN,api-access.pangolin-sdk-toutiao4.com,REJECT
+DOMAIN,api-access.pangolin-sdk-toutiao5.com,REJECT
+DOMAIN,c2.gdt.qq.com,REJECT
+DOMAIN,gromore.pangolin-sdk-toutiao.com,REJECT
+DOMAIN,ii.gdt.qq.com,REJECT
+DOMAIN,mi.gdt.qq.com,REJECT
+DOMAIN,pos.baidu.com,REJECT
+DOMAIN,q.i.gdt.qq.com,REJECT
+DOMAIN,tuiguang.meitu.com,REJECT
+DOMAIN,v2.gdt.qq.com,REJECT
+DOMAIN,v2mi.gdt.qq.com,REJECT
+DOMAIN,v3.gdt.qq.com,REJECT
+DOMAIN,win.gdt.qq.com,REJECT
+DOMAIN,xc.gdt.qq.com,REJECT
+DOMAIN,xs.gdt.qq.com,REJECT
