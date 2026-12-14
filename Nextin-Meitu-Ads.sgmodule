@@ -1,0 +1,7 @@
+#!name=美图秀秀与美颜相机 · 精准去广告
+#!desc=仅拦截原聚合模块中的两个美图广告域名，不使用全局广告联盟规则
+#!author=memoryttt / Nextin adaptation
+# Source: https://github.com/memoryttt/shadowrocket-adblock
+[Rule]
+DOMAIN,adui.tg.meitu.com,REJECT
+DOMAIN,tuiguang.meitu.com,REJECT
